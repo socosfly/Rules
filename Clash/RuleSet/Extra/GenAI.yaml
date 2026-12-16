@@ -5,26 +5,30 @@ payload:
   # https://support.apple.com/zh-cn/101555
   # 搜索服务，包括 Siri、聚焦、查询、Safari 浏览器、新闻、信息和音乐
   - DOMAIN-SUFFIX,smoot.apple.com
-  # Apple 智能扩展
+  # Apple 智能扩展（请勿拦截 UDP 443 / QUIC）
   - DOMAIN,apple-relay.apple.com
   # 私有云计算
   - DOMAIN,apple-relay.cloudflare.com
   - DOMAIN,apple-relay.fastly-edge.com
+  - DOMAIN,apple-relay.akamaized.net
   - DOMAIN,cp4.cloudflare.com
+  
   # Siri 和听写请求
-  - DOMAIN,guzzoni.apple.com
+  #- DOMAIN,guzzoni.apple.com
   # Apple 定位与系统服务域名
   - DOMAIN,gspe1-ssl.ls.apple.com
   # CloudKit 内容，包括 XProtect 更新和语音控制资源
   - DOMAIN-SUFFIX,gateway.icloud.com
 
-  # New Siri
-  -DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
-  -DOMAIN-SUFFIX,amp-api.apps.apple.com
-  -DOMAIN-SUFFIX,apps.mzstatic.com
-  -DOMAIN-SUFFIX,gateway.icloud.com
-  -DOMAIN-SUFFIX,updates.cdn-apple.com
-
+  - DOMAIN,api-siri-prod.apple.com # iOS 27+ 在线 Siri AI 云端推理与编排接口
+  - DOMAIN-SUFFIX,issuer.apple.com # PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）
+  - DOMAIN-SUFFIX,ropes.apple.com # PCC ROPES 隐私推理传输网关
+  - DOMAIN,mask-api.icloud.com # PCC / 专用代理匿名令牌签发
+  - DOMAIN,mask.icloud.com # PCC OHTTP 盲化网关
+  - DOMAIN,mask-h2.icloud.com # PCC OHTTP HTTP/2 回退网关
+  - DOMAIN,apple-relay.mask.apple-dns.net # 专用代理中继节点解析与流量转发
+  - DOMAIN-SUFFIX,app.apple.com # 相册高质量消除与生成式云端服务接口
+  
   # Anthropic
   # > Claude
   - DOMAIN-SUFFIX,anthropic.com
